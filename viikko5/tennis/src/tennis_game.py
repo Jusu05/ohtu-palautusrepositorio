@@ -12,33 +12,26 @@ class TennisGame:
             self.player2_score = self.player2_score + 1
 
     def get_score(self):
-        score = ""
-        temp_score = 0
-
         if self.player1_score == self.player2_score:
             return self._name_same_points()
 
         if self.player1_score >= 4 or self.player2_score >= 4:
             return self._name_set_winner()
 
-        else:
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.player1_score
-                else:
-                    score = score + "-"
-                    temp_score = self.player2_score
+        player1_score_name = self._get_player_score_name(self.player1_score)
+        player2_score_name = self._get_player_score_name(self.player2_score)
 
-                if temp_score == 0:
-                    score = score + "Love"
-                elif temp_score == 1:
-                    score = score + "Fifteen"
-                elif temp_score == 2:
-                    score = score + "Thirty"
-                elif temp_score == 3:
-                    score = score + "Forty"
+        return f"{player1_score_name}-{player2_score_name}"
 
-        return score
+    def _get_player_score_name(point):
+        if point == 0:
+            return "Love"
+        elif point == 1:
+            return "Fifteen"
+        elif point == 2:
+            return "Thirty"
+        elif point == 3:
+            return "Forty"
 
     def _name_same_points(self):
         if self.player1_score == 0:
