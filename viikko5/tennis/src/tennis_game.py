@@ -13,10 +13,10 @@ class TennisGame:
 
     def get_score(self):
         if self.player1_score == self.player2_score:
-            return self._name_same_points()
+            return self._get_same_score_name()
 
         if self.player1_score >= 4 or self.player2_score >= 4:
-            return self._name_set_winner()
+            return self._get_set_winner_string()
 
         player1_score_name = self._get_player_score_name(self.player1_score)
         player2_score_name = self._get_player_score_name(self.player2_score)
@@ -33,7 +33,7 @@ class TennisGame:
         elif point == 3:
             return "Forty"
 
-    def _name_same_points(self):
+    def _get_same_score_name(self):
         if self.player1_score == 0:
             return "Love-All"
         elif self.player1_score == 1:
@@ -43,7 +43,7 @@ class TennisGame:
         else:
             return "Deuce"
 
-    def _name_set_winner(self):
+    def _get_set_winner_string(self):
         score_difference = self.player1_score - self.player2_score
         if score_difference == 1:
             return f"Advantage {self.player1_name}"
