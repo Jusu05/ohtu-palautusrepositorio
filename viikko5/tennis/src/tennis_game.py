@@ -24,17 +24,10 @@ class TennisGame:
                 score = "Thirty-All"
             else:
                 score = "Deuce"
-        elif self.player1_score >= 4 or self.player2_score >= 4:
-            minus_result = self.player1_score - self. player2_score
 
-            if minus_result == 1:
-                score = "Advantage player1"
-            elif minus_result == -1:
-                score = "Advantage player2"
-            elif minus_result >= 2:
-                score = "Win for player1"
-            else:
-                score = "Win for player2"
+        if self.player1_score >= 4 or self.player2_score >= 4:
+            return self._check_set_winner()
+
         else:
             for i in range(1, 3):
                 if i == 1:
@@ -53,3 +46,14 @@ class TennisGame:
                     score = score + "Forty"
 
         return score
+
+    def _check_set_winner(self):
+        score_difference = self.player1_score - self.player2_score
+        if score_difference == 1:
+            return f"Advantage {self.player1_name}"
+        elif score_difference == -1:
+            return f"Advantage {self.player2_name}"
+        elif score_difference >= 2:
+            return "Win for player1"
+        else:
+            return "Win for player2"
