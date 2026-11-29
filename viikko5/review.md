@@ -1,0 +1,1 @@
+Agentti sanoi, että tekemäni koodi on hyvää, kaikki paitsi yksi hyvä minulta huomioitava  oikean muutoksen. Siis koin, että agentin tekemä katselmointi on hyödyllinen. Jos tiimi kaveri olisi antanut kommentin olisi hänelle pitänyt perustella muutoksia enemmän kuin agentille. Katselmoinnissa kannantaa ottaa huomioon ainakin mitä on hyvää ja mitä voisi muuttaa.
