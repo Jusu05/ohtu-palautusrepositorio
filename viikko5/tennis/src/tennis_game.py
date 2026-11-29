@@ -23,14 +23,14 @@ class TennisGame:
 
         return f"{player1_score_name}-{player2_score_name}"
 
-    def _get_player_score_name(point):
-        if point == 0:
+    def _get_player_score_name(self, score):
+        if score == 0:
             return "Love"
-        elif point == 1:
+        elif score == 1:
             return "Fifteen"
-        elif point == 2:
+        elif score == 2:
             return "Thirty"
-        elif point == 3:
+        elif score == 3:
             return "Forty"
 
     def _get_same_score_name(self):
