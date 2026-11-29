@@ -50,6 +50,6 @@ class TennisGame:
         elif score_difference == -1:
             return f"Advantage {self.player2_name}"
         elif score_difference >= 2:
-            return "Win for player1"
+            return f"Win for {self.player1_name}"
         else:
-            return "Win for player2"
+            return f"Win for {self.player2_name}"
