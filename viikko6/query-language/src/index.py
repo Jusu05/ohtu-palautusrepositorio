@@ -1,6 +1,6 @@
 from statistics import Statistics
 from player_reader import PlayerReader
-from matchers import And, Not, HasAtLeast, PlaysIn
+from matchers import And, HasFewerThan, Not, HasAtLeast, PlaysIn
 
 def main():
     url = "https://studies.cs.helsinki.fi/nhlstats/2024-25/players.txt"
@@ -8,7 +8,7 @@ def main():
     stats = Statistics(reader)
 
     matcher = And(
-        Not(HasAtLeast(2, "goals")),
+        HasFewerThan(2, "goals"),
         PlaysIn("NYR")
     )
 
