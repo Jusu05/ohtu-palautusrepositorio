@@ -2,13 +2,16 @@ class Sovelluslogiikka:
     def __init__(self, arvo=0):
         self._arvo = arvo
 
-    def miinus(self, operandi):
+    def erotus(self, operandi):
         self._arvo = self._arvo - operandi
 
-    def plus(self, operandi):
+    def summa(self, operandi):
         self._arvo = self._arvo + operandi
 
-    def nollaa(self):
+    def kumoa(self, operandi):
+        pass
+
+    def nollaa(self, operandi):
         self._arvo = 0
 
     def aseta_arvo(self, arvo):

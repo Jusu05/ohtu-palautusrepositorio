@@ -1,16 +1,8 @@
-from enum import Enum
 from tkinter import ttk, constants, StringVar
-
-
-class Komento(Enum):
-    SUMMA = 1
-    EROTUS = 2
-    NOLLAUS = 3
-    KUMOA = 4
-
+from sovelluslogiikka import Sovelluslogiikka
 
 class Kayttoliittyma:
-    def __init__(self, sovelluslogiikka, root):
+    def __init__(self, sovelluslogiikka: Sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
 
@@ -24,27 +16,27 @@ class Kayttoliittyma:
         summa_painike = ttk.Button(
             master=self._root,
             text="Summa",
-            command=lambda: self._suorita_komento(Komento.SUMMA)
+            command=lambda: self._suorita_komento(self._sovelluslogiikka.summa)
         )
 
         erotus_painike = ttk.Button(
             master=self._root,
             text="Erotus",
-            command=lambda: self._suorita_komento(Komento.EROTUS)
+            command=lambda: self._suorita_komento(self._sovelluslogiikka.erotus)
         )
 
         self._nollaus_painike = ttk.Button(
             master=self._root,
             text="Nollaus",
             state=constants.DISABLED,
-            command=lambda: self._suorita_komento(Komento.NOLLAUS)
+            command=lambda: self._suorita_komento(self._sovelluslogiikka.nollaa)
         )
 
         self._kumoa_painike = ttk.Button(
             master=self._root,
             text="Kumoa",
             state=constants.DISABLED,
-            command=lambda: self._suorita_komento(Komento.KUMOA)
+            command=lambda: self._suorita_komento(self._sovelluslogiikka.kumoa)
         )
 
         tulos_teksti.grid(columnspan=4)
@@ -62,14 +54,7 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        if komento == Komento.SUMMA:
-            self._sovelluslogiikka.plus(arvo)
-        elif komento == Komento.EROTUS:
-            self._sovelluslogiikka.miinus(arvo)
-        elif komento == Komento.NOLLAUS:
-            self._sovelluslogiikka.nollaa()
-        elif komento == Komento.KUMOA:
-            pass
+        komento(arvo)
 
         self._kumoa_painike["state"] = constants.NORMAL
 
