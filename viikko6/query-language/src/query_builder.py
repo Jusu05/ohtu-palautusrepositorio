@@ -1,21 +1,25 @@
-from matchers import All, HasAtLeast, HasFewerThan, PlaysIn
+from matchers import All, And, HasAtLeast, HasFewerThan, Or, PlaysIn
 
 
-class QueyBuilder:
-    def __init__(self) -> None:
-        self._matchers = []
+class QueryBuilder:
+    def __init__(self, matcher=None):
+        if matcher:
+            self._matcher = matcher  
+        else:
+            self._matcher = All()
 
     def plays_in(self, team):
-        self._matchers.append(PlaysIn(team))
-        return self
+        return QueryBuilder(And(self._matcher, PlaysIn(team)))
 
-    def has_at_least(self, value, attr):
-        self._matchers.append(HasAtLeast(value, attr))
-        return self
+    def has_at_least(self, value, attribute):
+        return QueryBuilder(And(self._matcher, HasAtLeast(value, attribute)))
 
-    def has_fewer_than(self, value, attr):
-        self._matchers.append(HasFewerThan(value, attr))
-        return self       
+    def has_fewer_than(self, value, attribute):
+        return QueryBuilder(And(self._matcher, HasFewerThan(value, attribute)))
+
+    def one_of(self, *queries):
+        ors = Or(*[query.build() for query in queries])
+        return QueryBuilder(And(self._matcher, ors))
 
     def build(self):
-        return All(*self._matchers)
+        return self._matcher
