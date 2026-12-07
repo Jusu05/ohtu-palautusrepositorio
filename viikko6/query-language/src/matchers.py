@@ -30,12 +30,15 @@ class HasAtLeast:
 
 
 class All:
-    def __init__(self, *args, **kwargs):
-        pass
+    def __init__(self, *matchers):
+        self._matchers = matchers
 
     def test(self, player):
-        return True
+        for matcher in self._matchers:
+            if not matcher.test(player):
+                return False
 
+        return True
 
 class Not:
     def __init__(self, matchers):
