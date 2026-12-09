@@ -1,7 +1,7 @@
-from kps_pelaaja_vs_pelaaja import KPSPelaajaVsPelaaja
-from kps_tekoaly import KPSTekoaly
-from kps_parempi_tekoaly import KPSParempiTekoaly
-
+from kps_peli import KpsPeli
+from pelaaja import Pelaaja
+from tekoaly import Tekoaly
+from tekoaly_parannettu import TekoalyParannettu
 
 def main():
     while True:
@@ -15,28 +15,25 @@ def main():
         vastaus = input()
 
         if vastaus.endswith("a"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
-
-            kaksinpeli = KPSPelaajaVsPelaaja()
-            kaksinpeli.pelaa()
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = Tekoaly()
         elif vastaus.endswith("b"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = Tekoaly()
 
-            yksinpeli = KPSTekoaly()
-            yksinpeli.pelaa()
         elif vastaus.endswith("c"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
-
-            haastava_yksinpeli = KPSParempiTekoaly()
-            haastava_yksinpeli.pelaa()
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = TekoalyParannettu()
+            aloita_peli(pelaaja1, pelaaja2)
         else:
             break
+
+def aloita_peli(pelaaja1, pelaaja2):
+    print(
+        "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+    )
+    peli = KpsPeli(pelaaja1, pelaaja2)
+    peli.pelaa()
 
 
 if __name__ == "__main__":
