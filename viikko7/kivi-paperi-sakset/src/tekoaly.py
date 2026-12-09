@@ -7,11 +7,16 @@ class Tekoaly:
         self._siirto = self._siirto % 3
 
         if self._siirto == 0:
-            return "k"
+            siirto = "k"
         elif self._siirto == 1:
-            return "p"
+            siirto = "p"
         else:
-            return "s"
+            siirto = "s"
+
+        print(f"Tietokone valitsi: {siirto}")
+
+        return siirto
+
 
     def aseta_siirto(self, siirto):
         # ei tehdä mitään

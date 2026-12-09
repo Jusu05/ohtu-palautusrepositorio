@@ -17,7 +17,7 @@ class TekoalyParannettu:
 
     def anna_siirto(self):
         if self._vapaa_muisti_indeksi == 0 or self._vapaa_muisti_indeksi == 1:
-            return "k"
+            siirto = "k"
 
         viimeisin_siirto = self._muisti[self._vapaa_muisti_indeksi - 1]
 
@@ -41,11 +41,15 @@ class TekoalyParannettu:
         # - jos papereita eniten, annetaan aina sakset
         # muulloin annetaan aina kivi
         if k > p or k > s:
-            return "p"
+            siirto =  "p"
         elif p > k or p > s:
-            return "s"
+            siirto = "s"
         else:
-            return "k"
+            siirto = "k"
 
         # Tehokkaampiakin tapoja löytyy, mutta niistä lisää
         # Johdatus Tekoälyyn kurssilla!
+
+        print(f"Tietokone valitsi: {siirto}")
+
+        return siirto
