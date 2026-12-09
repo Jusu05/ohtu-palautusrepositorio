@@ -17,13 +17,16 @@ def main():
         if vastaus.endswith("a"):
             pelaaja1 = Pelaaja("")
             pelaaja2 = Tekoaly()
+            aloita_peli(pelaaja1, pelaaja2)
+
         elif vastaus.endswith("b"):
             pelaaja1 = Pelaaja("")
             pelaaja2 = Tekoaly()
+            aloita_peli(pelaaja1, pelaaja2)
 
         elif vastaus.endswith("c"):
             pelaaja1 = Pelaaja("")
-            pelaaja2 = TekoalyParannettu()
+            pelaaja2 = TekoalyParannettu(10)
             aloita_peli(pelaaja1, pelaaja2)
         else:
             break
