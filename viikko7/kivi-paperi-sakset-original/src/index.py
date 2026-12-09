@@ -1,0 +1,40 @@
+from kps_peli import KpsPeli
+from pelaaja import Pelaaja
+from tekoaly import Tekoaly
+from tekoaly_parannettu import TekoalyParannettu
+
+def main():
+    while True:
+        print("Valitse pelataanko"
+              "\n (a) Ihmistä vastaan"
+              "\n (b) Tekoälyä vastaan"
+              "\n (c) Parannettua tekoälyä vastaan"
+              "\nMuilla valinnoilla lopetetaan"
+              )
+
+        vastaus = input()
+
+        if vastaus.endswith("a"):
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = Tekoaly()
+        elif vastaus.endswith("b"):
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = Tekoaly()
+
+        elif vastaus.endswith("c"):
+            pelaaja1 = Pelaaja("")
+            pelaaja2 = TekoalyParannettu()
+            aloita_peli(pelaaja1, pelaaja2)
+        else:
+            break
+
+def aloita_peli(pelaaja1, pelaaja2):
+    print(
+        "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+    )
+    peli = KpsPeli(pelaaja1, pelaaja2)
+    peli.pelaa()
+
+
+if __name__ == "__main__":
+    main()
