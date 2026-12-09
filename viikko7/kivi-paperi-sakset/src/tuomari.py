@@ -2,35 +2,32 @@
 # Luokka pitää kirjaa ensimmäisen ja toisen pelaajan pisteistä sekä tasapelien määrästä.
 class Tuomari:
     def __init__(self):
-        self.ekan_pisteet = 0
-        self.tokan_pisteet = 0
-        self.tasapelit = 0
+        self._pelaaja1_pisteet = 0
+        self._pelaaja2_pisteet = 0
+        self._tasapelit = 0
 
-    def kirjaa_siirto(self, ekan_siirto, tokan_siirto):
-        if self._tasapeli(ekan_siirto, tokan_siirto):
-            self.tasapelit = self.tasapelit + 1
-        elif self._eka_voittaa(ekan_siirto, tokan_siirto):
-            self.ekan_pisteet = self.ekan_pisteet + 1
+    def kirjaa_siirto(self, pelaaja1_siirto, pelaaja2_siirto):
+        if self._tasapeli(pelaaja1_siirto, pelaaja2_siirto):
+            self._tasapelit = self._tasapelit + 1
+        elif self._pelaaja1_voittaa(pelaaja1_siirto, pelaaja2_siirto):
+            self._pelaaja1_pisteet = self._pelaaja1_pisteet + 1
         else:
-            self.tokan_pisteet = self.tokan_pisteet + 1
+            self._pelaaja2_pisteet = self._pelaaja2_pisteet + 1
 
     def __str__(self):
-        return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
+        return f"Pelitilanne: {self._pelaaja1_pisteet} - {self._pelaaja2_pisteet}\nTasapelit: {self._tasapelit}"
 
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
-    def _tasapeli(self, eka, toka):
-        if eka == toka:
-            return True
-
-        return False
+    def _tasapeli(self, pelaaja1, pelaaja2):
+        return pelaaja1 == pelaaja2
 
     # sisäinen metodi joka tarkastaa voittaako eka pelaaja tokan
-    def _eka_voittaa(self, eka, toka):
-        if eka == "k" and toka == "s":
+    def _pelaaja1_voittaa(self, pelaaja1, pelaaja2):
+        if pelaaja1 == "k" and pelaaja2 == "s":
             return True
-        elif eka == "s" and toka == "p":
+        elif pelaaja1 == "s" and pelaaja2 == "p":
             return True
-        elif eka == "p" and toka == "k":
+        elif pelaaja1 == "p" and pelaaja2 == "k":
             return True
 
         return False
