@@ -57,12 +57,12 @@ Satunnainen tekoäly valitsee sallitun siirron
     Should Contain    ${response.text}    Kierros 1
     Should Contain    ${response.text}    1 kierrosta
 
-Viiden voiton jälkeen peli päättyy eikä lisäkierroksia hyväksytä
+Kolmen voiton jälkeen peli päättyy eikä lisäkierroksia hyväksytä
     ${initial}=    GET On Session    game    /
     ${session}=    Evaluate    $initial.cookies.get("peli")
-    Set Game Score    ${session}    5    0
+    Set Game Score    ${session}    3    0
     ${finished}=    GET On Session    game    /
-    Should Contain    ${finished.text}    Sinä voitit pelin viidellä voitolla!
+    Should Contain    ${finished.text}    Sinä voitit pelin!
     Should Contain    ${finished.text}    Peli päättyi
     Should Not Contain    ${finished.text}    class='moves'
     &{form}=    Create Dictionary    siirto=k

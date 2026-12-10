@@ -44,9 +44,9 @@ def sivu(peli, ilmoitus=""):
     tuomari = peli["tuomari"]
     voittaja = tuomari.voittaja()
     if voittaja == 1:
-        ilmoitus = "Sinä voitit pelin viidellä voitolla!"
+        ilmoitus = "Sinä voitit pelin!"
     elif voittaja == 2:
-        ilmoitus = "Tietokone voitti pelin viidellä voitolla!"
+        ilmoitus = "Tietokone voitti pelin!"
 
     historia = "".join(
         f"<li><span class='round-number'>Kierros {numero}</span>"
@@ -170,7 +170,7 @@ def sivu(peli, ilmoitus=""):
       <div class="history-title"><h2>Kierrosten historia</h2><span>{len(peli['historia'])} kierrosta</span></div>
       <ul class="history-list">{historia}</ul>
     </section>
-    <footer>Ensimmäinen viiteen voittoon voittaa pelin.</footer>
+    <footer>Ensimmäinen vähintään kolmeen voittoon ja kahden erolla voittaa.</footer>
   </main>
 </body>
 </html>"""
