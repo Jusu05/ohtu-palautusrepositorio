@@ -70,6 +70,19 @@ Kolmen voiton jälkeen peli päättyy eikä lisäkierroksia hyväksytä
     Should Contain    ${posted.text}    0 kierrosta
     Should Not Contain    ${posted.text}    Kierros 1
 
+Peli päättyy vasta kun voittoja on vähintään kolme ja johto on kaksi
+    ${initial}=    GET On Session    game    /
+    ${session}=    Evaluate    $initial.cookies.get("peli")
+    Pelin Pitäisi Jatkua Tuloksella    ${session}    2    0
+    Pelin Pitäisi Jatkua Tuloksella    ${session}    3    2
+    Pelin Pitäisi Jatkua Tuloksella    ${session}    3    3
+    Pelin Pitäisi Jatkua Tuloksella    ${session}    4    3
+    Pelin Pitäisi Jatkua Tuloksella    ${session}    2    3
+    Pelin Pitäisi Päättyä Tuloksella    ${session}    3    1
+    Pelin Pitäisi Päättyä Tuloksella    ${session}    4    2
+    Pelin Pitäisi Päättyä Tuloksella    ${session}    1    3
+    Pelin Pitäisi Päättyä Tuloksella    ${session}    3    5
+
 Eri selaimilla on erilliset pelit
     ${url}=    Get Web Server URL
     Create Session    other    ${url}
@@ -90,3 +103,17 @@ Create HTTP Session
 
 Delete HTTP Session
     Delete All Sessions
+
+Pelin Pitäisi Jatkua Tuloksella
+    [Arguments]    ${session}    ${player}    ${computer}
+    Set Game Score    ${session}    ${player}    ${computer}
+    ${response}=    GET On Session    game    /
+    Should Not Contain    ${response.text}    Peli päättyi
+    Should Contain    ${response.text}    class='moves'
+
+Pelin Pitäisi Päättyä Tuloksella
+    [Arguments]    ${session}    ${player}    ${computer}
+    Set Game Score    ${session}    ${player}    ${computer}
+    ${response}=    GET On Session    game    /
+    Should Contain    ${response.text}    Peli päättyi
+    Should Not Contain    ${response.text}    class='moves'
