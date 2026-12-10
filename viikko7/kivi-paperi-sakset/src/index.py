@@ -17,8 +17,8 @@ def main():
         vastaus = input()
 
         if vastaus.endswith("a"):
-            pelaaja1 = Pelaaja("")
-            pelaaja2 = Tekoaly()
+            pelaaja1 = Pelaaja("Ensimmäisen")
+            pelaaja2 = Pelaaja("Toisen")
             aloita_peli(pelaaja1, pelaaja2)
 
         elif vastaus.endswith("b"):

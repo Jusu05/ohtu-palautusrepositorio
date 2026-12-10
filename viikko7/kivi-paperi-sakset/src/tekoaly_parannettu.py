@@ -40,9 +40,9 @@ class TekoalyParannettu:
         # - jos kiviä eniten, annetaan aina paperi
         # - jos papereita eniten, annetaan aina sakset
         # muulloin annetaan aina kivi
-        if k > p or k > s:
-            siirto =  "p"
-        elif p > k or p > s:
+        if k > p and k > s:
+            siirto = "p"
+        elif p > k and p > s:
             siirto = "s"
         else:
             siirto = "k"

@@ -20,15 +20,18 @@ class Tuomari:
         return f"Pelitilanne: {self.pelaaja1_pisteet} - {self.pelaaja2_pisteet}\nTasapelit: {self.tasapelit}"
 
     def peli_paattynyt(self):
-        return (
-            self.pelaaja1_pisteet >= self.VOITTORAJA and self.pelaaja1_pisteet >= self.pelaaja2_pisteet + 2
-            or self.pelaaja2_pisteet >= self.VOITTORAJA and self.pelaaja2_pisteet >= self.pelaaja1_pisteet + 2
-        )
+        return self.voittaja() is not None
 
     def voittaja(self):
-        if self.pelaaja1_pisteet >= self.VOITTORAJA and self.pelaaja1_pisteet >= self.pelaaja2_pisteet + 2:
+        if (
+            self.pelaaja1_pisteet >= self.VOITTORAJA
+            and self.pelaaja1_pisteet >= self.pelaaja2_pisteet + 2
+        ):
             return 1
-        if self.pelaaja2_pisteet >= self.VOITTORAJA and self.pelaaja2_pisteet >= self.pelaaja1_pisteet + 2:
+        if (
+            self.pelaaja2_pisteet >= self.VOITTORAJA
+            and self.pelaaja2_pisteet >= self.pelaaja1_pisteet + 2
+        ):
             return 2
         return None
 
