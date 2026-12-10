@@ -42,6 +42,21 @@ Uusi peli vaihtaa vaikeustason ja nollaa tilanteen
     Should Contain    ${response.text}    Ensimmäinen kierros odottaa
     Should Contain    ${response.text}    0 kierrosta
 
+Uusi peli sallii satunnaisen tekoälyn
+    &{mode}=    Create Dictionary    vaikeus=satunnainen
+    ${response}=    POST On Session    game    /new    data=${mode}
+    Should Contain    ${response.text}    Satunnainen tekoäly
+    Should Contain    ${response.text}    value="satunnainen" selected
+
+Satunnainen tekoäly valitsee sallitun siirron
+    &{mode}=    Create Dictionary    vaikeus=satunnainen
+    ${new_game}=    POST On Session    game    /new    data=${mode}
+    &{move}=    Create Dictionary    siirto=k
+    ${response}=    POST On Session    game    /play    data=${move}
+    Should Contain    ${response.text}    Satunnainen tekoäly valitsi
+    Should Contain    ${response.text}    Kierros 1
+    Should Contain    ${response.text}    1 kierrosta
+
 Viiden voiton jälkeen peli päättyy eikä lisäkierroksia hyväksytä
     ${initial}=    GET On Session    game    /
     ${session}=    Evaluate    $initial.cookies.get("peli")

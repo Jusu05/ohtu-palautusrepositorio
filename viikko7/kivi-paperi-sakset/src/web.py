@@ -12,6 +12,7 @@ import uuid
 from tuomari import Tuomari
 from tekoaly import Tekoaly
 from tekoaly_parannettu import TekoalyParannettu
+from tekoaly_satunnainen import TekoalySatunnainen
 
 
 SIIRROT = {
@@ -24,7 +25,13 @@ PELIT = {}
 
 
 def uusi_peli(vaikeus="perus"):
-    tekoaly = TekoalyParannettu(10) if vaikeus == "parannettu" else Tekoaly()
+    tekoalytyypit = {
+        "perus": Tekoaly,
+        "parannettu": lambda: TekoalyParannettu(10),
+        "satunnainen": TekoalySatunnainen,
+    }
+    vaikeus = vaikeus if vaikeus in tekoalytyypit else "perus"
+    tekoaly = tekoalytyypit[vaikeus]()
     return {
         "tuomari": Tuomari(),
         "tekoaly": tekoaly,
@@ -53,7 +60,12 @@ def sivu(peli, ilmoitus=""):
         historia = "<li class='empty-history'>Ensimmäinen kierros odottaa — valitse siirtosi!</li>"
 
     vaikeus = peli["vaikeus"]
-    vaikeusteksti = "Parannettu tekoäly" if vaikeus == "parannettu" else "Tekoäly"
+    vaikeustekstit = {
+        "perus": "Tekoäly",
+        "parannettu": "Parannettu tekoäly",
+        "satunnainen": "Satunnainen tekoäly",
+    }
+    vaikeusteksti = vaikeustekstit[vaikeus]
     viimeinen = ""
     if peli["historia"]:
         oma, kone, tulos = peli["historia"][-1]
@@ -137,7 +149,7 @@ def sivu(peli, ilmoitus=""):
   <main class="page">
     <header>
       <div class="brand"><span class="brand-mark">✦</span>Pieni pelihetki</div>
-      <form method="post" action="/new" style="display:flex;align-items:center;gap:8px"><label class="mode" for="vaikeus">Vastustaja</label><select class="mode-select" id="vaikeus" name="vaikeus"><option value="perus" {'selected' if vaikeus == 'perus' else ''}>Tekoäly</option><option value="parannettu" {'selected' if vaikeus == 'parannettu' else ''}>Parannettu tekoäly</option></select><button class="new-game" type="submit">↻ &nbsp;Uusi peli</button></form>
+      <form method="post" action="/new" style="display:flex;align-items:center;gap:8px"><label class="mode" for="vaikeus">Vastustaja</label><select class="mode-select" id="vaikeus" name="vaikeus"><option value="perus" {'selected' if vaikeus == 'perus' else ''}>Tekoäly</option><option value="parannettu" {'selected' if vaikeus == 'parannettu' else ''}>Parannettu tekoäly</option><option value="satunnainen" {'selected' if vaikeus == 'satunnainen' else ''}>Satunnainen tekoäly</option></select><button class="new-game" type="submit">↻ &nbsp;Uusi peli</button></form>
     </header>
     <p class="eyebrow">Klassinen peli</p>
     <h1>Kivi, paperi<br>vai sakset?</h1>
@@ -199,7 +211,7 @@ class Pelipalvelin(BaseHTTPRequestHandler):
         peli = PELIT[tunniste]
         if self.path == "/new":
             vaikeus = lomake.get("vaikeus", ["perus"])[0]
-            PELIT[tunniste] = uusi_peli(vaikeus if vaikeus == "parannettu" else "perus")
+            PELIT[tunniste] = uusi_peli(vaikeus)
             self._vastaa(sivu(PELIT[tunniste], "Uusi peli alkoi!"), tunniste if uusi else None)
             return
 
