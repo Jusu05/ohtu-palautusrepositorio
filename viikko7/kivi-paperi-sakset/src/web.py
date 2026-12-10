@@ -34,6 +34,13 @@ def uusi_peli(vaikeus="perus"):
 
 
 def sivu(peli, ilmoitus=""):
+    tuomari = peli["tuomari"]
+    voittaja = tuomari.voittaja()
+    if voittaja == 1:
+        ilmoitus = "Sinä voitit pelin viidellä voitolla!"
+    elif voittaja == 2:
+        ilmoitus = "Tietokone voitti pelin viidellä voitolla!"
+
     historia = "".join(
         f"<li><span class='round-number'>Kierros {numero}</span>"
         f"<span>{SIIRROT[oma][1]} {SIIRROT[oma][0]}</span>"
@@ -59,6 +66,14 @@ def sivu(peli, ilmoitus=""):
         )
 
     ilmoitus_html = f"<p class='notice' role='status'>{html.escape(ilmoitus)}</p>" if ilmoitus else ""
+    siirto_lomake = ""
+    if not tuomari.peli_paattynyt():
+        siirto_lomake = """<form class='moves' method='post' action='/play'>
+        <button class='move' name='siirto' value='k' type='submit'><span class='move-icon'>✊</span><span class='move-name'>Kivi</span><span class='move-key'>K</span></button>
+        <button class='move' name='siirto' value='p' type='submit'><span class='move-icon'>✋</span><span class='move-name'>Paperi</span><span class='move-key'>P</span></button>
+        <button class='move' name='siirto' value='s' type='submit'><span class='move-icon'>✌️</span><span class='move-name'>Sakset</span><span class='move-key'>S</span></button>
+      </form>"""
+    valintaotsikko = "Valitse siirtosi" if not tuomari.peli_paattynyt() else "Peli päättyi"
     return f"""<!doctype html>
 <html lang="fi">
 <head>
@@ -134,12 +149,8 @@ def sivu(peli, ilmoitus=""):
       <div class="ties">Tasapelit &nbsp;·&nbsp; {peli['tuomari'].tasapelit}</div>
     </section>
     <section class="panel">
-      <div class="panel-heading"><h2>Valitse siirtosi</h2><span class="mode">Vastassa: {vaikeusteksti}</span></div>
-      <form class="moves" method="post" action="/play">
-        <button class="move" name="siirto" value="k" type="submit"><span class="move-icon">✊</span><span class="move-name">Kivi</span><span class="move-key">K</span></button>
-        <button class="move" name="siirto" value="p" type="submit"><span class="move-icon">✋</span><span class="move-name">Paperi</span><span class="move-key">P</span></button>
-        <button class="move" name="siirto" value="s" type="submit"><span class="move-icon">✌️</span><span class="move-name">Sakset</span><span class="move-key">S</span></button>
-      </form>
+      <div class="panel-heading"><h2>{valintaotsikko}</h2><span class="mode">Vastassa: {vaikeusteksti}</span></div>
+      {siirto_lomake}
       {ilmoitus_html}
       {viimeinen}
     </section>
@@ -147,7 +158,7 @@ def sivu(peli, ilmoitus=""):
       <div class="history-title"><h2>Kierrosten historia</h2><span>{len(peli['historia'])} kierrosta</span></div>
       <ul class="history-list">{historia}</ul>
     </section>
-    <footer>Onnea peliin — paras kolmesta tai niin monta kuin haluat.</footer>
+    <footer>Ensimmäinen viiteen voittoon voittaa pelin.</footer>
   </main>
 </body>
 </html>"""
@@ -195,6 +206,10 @@ class Pelipalvelin(BaseHTTPRequestHandler):
         siirto = lomake.get("siirto", [""])[0]
         if self.path != "/play" or siirto not in SIIRROT:
             self._vastaa(sivu(peli, "Valitse kivi, paperi tai sakset."), tunniste if uusi else None)
+            return
+
+        if peli["tuomari"].peli_paattynyt():
+            self._vastaa(sivu(peli), tunniste if uusi else None)
             return
 
         koneen_siirto = peli["tekoaly"].anna_siirto()

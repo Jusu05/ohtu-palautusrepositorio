@@ -33,7 +33,7 @@ def main():
 
 def aloita_peli(pelaaja1, pelaaja2):
     print(
-        "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+        "Peli loppuu, kun jompikumpi pelaajista saa viisi voittoa tai pelaaja antaa virheellisen siirron."
     )
     peli = KpsPeli(pelaaja1, pelaaja2)
     peli.pelaa()

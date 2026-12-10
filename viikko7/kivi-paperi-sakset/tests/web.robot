@@ -42,6 +42,19 @@ Uusi peli vaihtaa vaikeustason ja nollaa tilanteen
     Should Contain    ${response.text}    Ensimmäinen kierros odottaa
     Should Contain    ${response.text}    0 kierrosta
 
+Viiden voiton jälkeen peli päättyy eikä lisäkierroksia hyväksytä
+    ${initial}=    GET On Session    game    /
+    ${session}=    Evaluate    $initial.cookies.get("peli")
+    Set Game Score    ${session}    5    0
+    ${finished}=    GET On Session    game    /
+    Should Contain    ${finished.text}    Sinä voitit pelin viidellä voitolla!
+    Should Contain    ${finished.text}    Peli päättyi
+    Should Not Contain    ${finished.text}    class='moves'
+    &{form}=    Create Dictionary    siirto=k
+    ${posted}=    POST On Session    game    /play    data=${form}
+    Should Contain    ${posted.text}    0 kierrosta
+    Should Not Contain    ${posted.text}    Kierros 1
+
 Eri selaimilla on erilliset pelit
     ${url}=    Get Web Server URL
     Create Session    other    ${url}

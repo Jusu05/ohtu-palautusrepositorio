@@ -11,7 +11,7 @@ from robot.api.deco import keyword, library
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from web import Pelipalvelin  # noqa: E402
+from web import PELIT, Pelipalvelin  # noqa: E402
 
 
 @library(scope="SUITE")
@@ -36,6 +36,12 @@ class WebTestServer:
         if self.server is None:
             raise RuntimeError("The test web server has not been started")
         return f"http://127.0.0.1:{self.server.server_port}"
+
+    @keyword("Set Game Score")
+    def set_game_score(self, session_id, player1_score, player2_score):
+        game = PELIT[session_id]
+        game["tuomari"].pelaaja1_pisteet = int(player1_score)
+        game["tuomari"].pelaaja2_pisteet = int(player2_score)
 
     @keyword("Stop Web Server")
     def stop_web_server(self):
