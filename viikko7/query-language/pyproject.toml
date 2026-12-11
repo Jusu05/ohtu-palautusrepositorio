@@ -3,7 +3,9 @@ name = "query-language"
 version = "0.1.0"
 description = ""
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "mcp[cli]>=2.3.0",
+]
 
 [dependency-groups]
 dev = [
