@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "nhl": {
+      "type": "local",
+      "command": ["uv", "run", "python", "src/mcp_server.py"],
+      "enabled": true
+    }
+  }
+}
