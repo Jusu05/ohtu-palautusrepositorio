@@ -8,13 +8,19 @@ URL = "https://studies.cs.helsinki.fi/nhlstats/2024-25/players"
 stats = Statistics(PlayerReader(URL))
 
 mcp = MCPServer("NHL-tilastot")
+LOG_FILE = Path(__file__).parent.parent / "mcp.log"
 
+def log(message: str):
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        print(message, file=f)
 
 @mcp.tool()
 def top_scorers(how_many: int) -> list[str]:
     """Return the players with the most points in the NHL 2024-25 season."""
+    log(f"team_players(team={team!r})")
+    
     query = QueryBuilder()
-    query.has_at_least(how_many)
+    query.has_at_least(how_many, "score")
     matcher = query.build()
 
     return [str(player) for player in stats.matches(matcher)]
